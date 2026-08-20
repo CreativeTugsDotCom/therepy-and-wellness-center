@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Therapy & Wellness Center | Zapata, TX</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primaryDark: '#2C2A29',  /* Deep Rich Charcoal / Espresso */
+                        primaryMuted: '#5C5552', /* Muted Taupe Grey */
+                        accentGold: '#C5A880',   /* Warm Champagne Gold */
+                        accentTerracotta: '#D97757', /* Soft Burnt Clay */
+                        bgSoft: '#F7F5F0',       /* Luxurious Alabaster Cream */
+                        bgCard: '#FFFFFF',       /* Pure Crisp White Card */
+                        borderSubtle: '#E8E3DC', /* Soft Warm Border */
+                        textMain: '#22201F',     /* Dark Organic Neutral Text */
+                        textMuted: '#6B6460'     /* Secondary Muted Text */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 168, 128, 0.2);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1F1D1C 0%, #2C2A29 50%, #3D3937 100%);
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #C5A880 0%, #B08D5B 100%);
+        }
+        body {
+            transition: opacity 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-bgSoft text-textMain font-sans antialiased selection:bg-accentGold selection:text-white">
+
+    <!-- Top Notification Bar -->
+    <div class="bg-primaryDark text-bgSoft text-xs py-2.5 px-4 text-center tracking-wide font-medium flex items-center justify-center space-x-6 border-b border-accentGold/20">
+        <span><i class="fa-solid fa-location-dot mr-1.5 text-accentGold"></i> 1513 Jackson St, Zapata, TX 78076</span>
+        <span class="hidden md:inline">|</span>
+        <span class="hidden md:inline"><i class="fa-solid fa-phone mr-1.5 text-accentGold"></i> <a href="tel:9567503155" class="hover:underline">+1 956-750-3155</a></span>
+    </div>
+
+    <!-- Header -->
+    <header id="navbar" class="sticky top-0 z-50 bg-bgSoft/95 backdrop-blur-md border-b border-borderSubtle shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-3 group">
+                <div class="w-11 h-11 rounded-xl accent-gradient flex items-center justify-center text-white shadow-md transition-transform group-hover:scale-105">
+                    <i class="fa-solid fa-seedling text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-tight text-primaryDark block leading-tight">Therapy & Wellness</span>
+                    <span class="text-[10px] tracking-[0.2em] uppercase text-accentGold font-semibold block">Zapata, Texas</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center space-x-8 font-medium text-sm text-textMuted">
+                <a href="#home" class="hover:text-primaryDark transition-colors">Home</a>
+                <a href="#about" class="hover:text-primaryDark transition-colors">About</a>
+                <a href="#services" class="hover:text-primaryDark transition-colors">Services</a>
+                <a href="#why-us" class="hover:text-primaryDark transition-colors">Why Choose Us</a>
+                <a href="#testimonials" class="hover:text-primaryDark transition-colors">Patient Experience</a>
+                <a href="#contact" class="hover:text-primaryDark transition-colors">Contact</a>
+            </nav>
+
+            <div class="hidden sm:flex items-center space-x-4">
+                <a href="#contact" class="accent-gradient hover:opacity-95 text-white px-6 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase transition-all shadow-md flex items-center space-x-2">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Get Started</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="lg:hidden text-primaryDark text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-bgSoft border-b border-borderSubtle px-6 py-6 space-y-4 shadow-xl">
+            <a href="#home" class="block text-base font-medium text-textMain hover:text-accentGold mobile-link">Home</a>
+            <a href="#about" class="block text-base font-medium text-textMain hover:text-accentGold mobile-link">About</a>
+            <a href="#services" class="block text-base font-medium text-textMain hover:text-accentGold mobile-link">Services</a>
+            <a href="#why-us" class="block text-base font-medium text-textMain hover:text-accentGold mobile-link">Why Choose Us</a>
+            <a href="#testimonials" class="block text-base font-medium text-textMain hover:text-accentGold mobile-link">Patient Experience</a>
+            <a href="#contact" class="block text-base font-medium text-textMain hover:text-accentGold mobile-link">Contact</a>
+            
+            <div class="pt-4 border-t border-borderSubtle flex items-center justify-end">
+                <a href="#contact" class="accent-gradient text-white px-6 py-2.5 rounded-full text-xs font-semibold tracking-widest uppercase shadow-md mobile-link">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-[90vh] flex items-center justify-center px-6 lg:px-12 py-20 hero-gradient text-white overflow-hidden">
+        <!-- Decorative Background Glows -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-accentGold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-accentTerracotta/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-md text-bgSoft px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase border border-white/15 shadow-sm">
+                    <i class="fa-solid fa-location-dot text-accentGold"></i>
+                    <span>Serving Zapata, Texas</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.15]">
+                    A Better Path to Health, Wellness & Recovery
+                </h1>
+                
+                <p class="text-bgSoft/80 text-lg font-light leading-relaxed max-w-xl mx-auto lg:mx-0">
+                    Personalized therapy and wellness support in a welcoming environment designed to help you move forward with confidence.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#contact" class="w-full sm:w-auto bg-bgSoft text-primaryDark hover:bg-white px-8 py-4 rounded-full text-xs font-semibold tracking-widest uppercase transition-all shadow-xl flex items-center justify-center space-x-2 group">
+                        <i class="fa-solid fa-calendar-check text-accentGold group-hover:scale-110 transition-transform"></i>
+                        <span>Get Started</span>
+                    </a>
+                    <a href="tel:9567503155" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md px-8 py-4 rounded-full text-xs font-semibold tracking-widest uppercase transition-all shadow-sm flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-phone text-accentGold"></i>
+                        <span>Call +1 956-750-3155</span>
+                    </a>
+                </div>
+
+                <div class="pt-6 flex items-center justify-center lg:justify-start space-x-6 text-xs text-bgSoft/80 font-medium">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-check text-accentGold"></i>
+                        <span>Personalized Support</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <i class="fa-solid fa-check text-accentGold"></i>
+                        <span>Healing Environment</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 relative flex justify-center">
+                <div class="relative w-full max-w-md bg-white/10 backdrop-blur-md p-4 rounded-3xl shadow-2xl border border-white/15">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=800" alt="Calm therapy and wellness environment" class="rounded-2xl w-full h-[420px] object-cover shadow-inner" onerror="this.src='https://placehold.co/600x800/2C2A29/ffffff?text=Therapy+and+Wellness'">
+                    
+                    <!-- Floating Badge Card -->
+                    <div class="absolute -bottom-6 -left-6 bg-bgCard text-primaryDark p-4 rounded-2xl shadow-xl border border-borderSubtle flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-bgSoft text-accentGold flex items-center justify-center text-lg font-bold">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] tracking-widest uppercase text-textMuted font-bold block">Principal: Mario Ramirez Jr.</span>
+                            <h4 class="font-bold text-primaryDark text-sm">Dedicated Care</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust / Introduction Strip -->
+    <section class="py-12 px-6 lg:px-12 bg-white border-b border-borderSubtle">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-bgSoft p-6 rounded-2xl border border-borderSubtle shadow-sm flex items-start space-x-4">
+                <div class="w-12 h-12 rounded-xl bg-white text-accentGold flex items-center justify-center text-xl shrink-0 shadow-sm">
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-primaryDark text-base mb-1">Personalized Support</h3>
+                    <p class="text-textMuted text-xs leading-relaxed">Care and support presented around the individual's needs and goals.</p>
+                </div>
+            </div>
+
+            <div class="bg-bgSoft p-6 rounded-2xl border border-borderSubtle shadow-sm flex items-start space-x-4">
+                <div class="w-12 h-12 rounded-xl bg-white text-accentGold flex items-center justify-center text-xl shrink-0 shadow-sm">
+                    <i class="fa-solid fa-spa"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-primaryDark text-base mb-1">Wellness-Focused</h3>
+                    <p class="text-textMuted text-xs leading-relaxed">A broader approach to health and personal wellness.</p>
+                </div>
+            </div>
+
+            <div class="bg-bgSoft p-6 rounded-2xl border border-borderSubtle shadow-sm flex items-start space-x-4">
+                <div class="w-12 h-12 rounded-xl bg-white text-accentGold flex items-center justify-center text-xl shrink-0 shadow-sm">
+                    <i class="fa-solid fa-building-shield"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-primaryDark text-base mb-1">Professional Environment</h3>
+                    <p class="text-textMuted text-xs leading-relaxed">A calm and welcoming space for clients.</p>
+                </div>
+            </div>
+
+            <div class="bg-bgSoft p-6 rounded-2xl border border-borderSubtle shadow-sm flex items-start space-x-4">
+                <div class="w-12 h-12 rounded-xl bg-white text-accentGold flex items-center justify-center text-xl shrink-0 shadow-sm">
+                    <i class="fa-solid fa-map-pin"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-primaryDark text-base mb-1">Local Care</h3>
+                    <p class="text-textMuted text-xs leading-relaxed">Conveniently located in Zapata, Texas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-borderSubtle">
+                    <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&q=80&w=800" alt="Therapy and Wellness Center welcoming environment" class="w-full h-[460px] object-cover" onerror="this.src='https://placehold.co/600x800/2C2A29/ffffff?text=Therapy+Center'">
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-primaryDark text-white p-6 rounded-2xl shadow-xl max-w-xs hidden sm:block border border-white/10">
+                    <i class="fa-solid fa-quote-left text-accentGold text-2xl mb-2 block"></i>
+                    <p class="text-xs text-bgSoft font-light italic">"Providing personalized support and therapy services in a serene environment focused on healing and wellness."</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <span class="text-accentGold text-xs font-semibold tracking-[0.2em] uppercase block">ABOUT THERAPY & WELLNESS CENTER</span>
+                
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-primaryDark">
+                    Support That Puts Your Well-Being First
+                </h2>
+                
+                <p class="text-textMuted text-base font-light leading-relaxed">
+                    At Therapy & Wellness Center in Zapata, Texas, led by Principal Mario Ramirez Jr., we provide personalized support and therapy services in a serene environment focused on healing and wellness.
+                </p>
+
+                <p class="text-textMuted text-base font-light leading-relaxed">
+                    Our center also provides information regarding nutritional programs currently available, supporting your journey toward a healthier, more balanced lifestyle every step of the way.
+                </p>
+
+                <div class="pt-4">
+                    <a href="#contact" class="inline-flex items-center space-x-3 bg-primaryDark hover:bg-primaryMuted text-white px-8 py-3.5 rounded-full text-xs font-semibold tracking-widest uppercase transition-all shadow-md">
+                        <span>Discover Our Approach</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-white px-6 lg:px-12 border-y border-borderSubtle">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+                <span class="text-accentGold text-xs font-semibold tracking-[0.2em] uppercase block">Professional Support</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-primaryDark">
+                    Support for Your Wellness Journey
+                </h2>
+                <p class="text-textMuted text-base font-light">
+                    Explore a personalized approach to therapy, wellness and recovery.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-bgSoft p-8 rounded-2xl shadow-sm border border-borderSubtle hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 mb-6 rounded-xl overflow-hidden shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=600" alt="Physical Therapy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/2C2A29/ffffff?text=Physical+Therapy'">
+                            <div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-bgCard/90 backdrop-blur text-accentGold flex items-center justify-center text-lg shadow">
+                                <i class="fa-solid fa-person-walking"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-primaryDark mb-3">Physical Therapy</h3>
+                        <p class="text-textMuted text-sm font-light leading-relaxed mb-6">Professional therapy support focused on movement, function and wellness.</p>
+                    </div>
+                    <button onclick="openModal('Physical Therapy', 'Professional therapy support focused on movement, function and wellness. Designed to help you regain mobility, ease discomfort, and support long-term physical recovery in a comfortable setting.')" class="inline-flex items-center space-x-2 text-accentGold text-xs font-bold uppercase tracking-wider hover:underline">
+                        <span>Learn More</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-bgSoft p-8 rounded-2xl shadow-sm border border-borderSubtle hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 mb-6 rounded-xl overflow-hidden shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=600" alt="Personalized Therapy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/2C2A29/ffffff?text=Personalized+Therapy'">
+                            <div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-bgCard/90 backdrop-blur text-accentGold flex items-center justify-center text-lg shadow">
+                                <i class="fa-solid fa-hands-holding"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-primaryDark mb-3">Personalized Therapy</h3>
+                        <p class="text-textMuted text-sm font-light leading-relaxed mb-6">Support tailored around individual needs and goals.</p>
+                    </div>
+                    <button onclick="openModal('Personalized Therapy', 'Support tailored around individual needs and goals. We work closely with you to understand your unique circumstances and design a customized path forward.')" class="inline-flex items-center space-x-2 text-accentGold text-xs font-bold uppercase tracking-wider hover:underline">
+                        <span>Learn More</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-bgSoft p-8 rounded-2xl shadow-sm border border-borderSubtle hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 mb-6 rounded-xl overflow-hidden shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=600" alt="Wellness Support" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/2C2A29/ffffff?text=Wellness+Support'">
+                            <div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-bgCard/90 backdrop-blur text-accentGold flex items-center justify-center text-lg shadow">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-primaryDark mb-3">Wellness Support</h3>
+                        <p class="text-textMuted text-sm font-light leading-relaxed mb-6">Encouraging healthier routines and overall well-being.</p>
+                    </div>
+                    <button onclick="openModal('Wellness Support', 'Encouraging healthier routines and overall well-being through balanced lifestyle guidance, stress reduction practices, and supportive care programs.')" class="inline-flex items-center space-x-2 text-accentGold text-xs font-bold uppercase tracking-wider hover:underline">
+                        <span>Learn More</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-bgSoft p-8 rounded-2xl shadow-sm border border-borderSubtle hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 mb-6 rounded-xl overflow-hidden shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=600" alt="Healing & Recovery" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/2C2A29/ffffff?text=Healing+and+Recovery'">
+                            <div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-bgCard/90 backdrop-blur text-accentGold flex items-center justify-center text-lg shadow">
+                                <i class="fa-solid fa-heart-circle-check"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-primaryDark mb-3">Healing & Recovery</h3>
+                        <p class="text-textMuted text-sm font-light leading-relaxed mb-6">A supportive environment designed around the recovery journey.</p>
+                    </div>
+                    <button onclick="openModal('Healing & Recovery', 'A supportive environment designed around the recovery journey. We provide a calm, reassuring atmosphere where you can focus on regaining strength and well-being.')" class="inline-flex items-center space-x-2 text-accentGold text-xs font-bold uppercase tracking-wider hover:underline">
+                        <span>Learn More</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-bgSoft p-8 rounded-2xl shadow-sm border border-borderSubtle hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 mb-6 rounded-xl overflow-hidden shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&q=80&w=600" alt="Nutritional Wellness" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/2C2A29/ffffff?text=Nutritional+Wellness'">
+                            <div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-bgCard/90 backdrop-blur text-accentGold flex items-center justify-center text-lg shadow">
+                                <i class="fa-solid fa-carrot"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-primaryDark mb-3">Nutritional Wellness</h3>
+                        <p class="text-textMuted text-sm font-light leading-relaxed mb-6">Information about nutritional programs currently available.</p>
+                    </div>
+                    <button onclick="openModal('Nutritional Wellness', 'Information about nutritional programs currently available. Discover wholesome dietary insights and structured nutritional guidance designed to complement your wellness goals.')" class="inline-flex items-center space-x-2 text-accentGold text-xs font-bold uppercase tracking-wider hover:underline">
+                        <span>Learn More</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-bgSoft p-8 rounded-2xl shadow-sm border border-borderSubtle hover:shadow-xl transition-all duration-300 group flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 mb-6 rounded-xl overflow-hidden shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=600" alt="Individual Support" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/2C2A29/ffffff?text=Individual+Support'">
+                            <div class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-bgCard/90 backdrop-blur text-accentGold flex items-center justify-center text-lg shadow">
+                                <i class="fa-solid fa-user-check"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-primaryDark mb-3">Individual Support</h3>
+                        <p class="text-textMuted text-sm font-light leading-relaxed mb-6">A personalized approach to helping clients work toward their wellness goals.</p>
+                    </div>
+                    <button onclick="openModal('Individual Support', 'A personalized approach to helping clients work toward their wellness goals. One-on-one attention ensures your specific needs are prioritized in a respectful, caring environment.')" class="inline-flex items-center space-x-2 text-accentGold text-xs font-bold uppercase tracking-wider hover:underline">
+                        <span>Learn More</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Service / Visual Break -->
+    <section class="relative py-32 px-6 lg:px-12 bg-fixed bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1600');">
+        <div class="absolute inset-0 bg-primaryDark/85 backdrop-blur-[2px]"></div>
+        <div class="max-w-4xl mx-auto relative z-10 text-center space-y-6 text-white">
+            <span class="text-accentGold text-xs font-semibold tracking-[0.2em] uppercase block">Therapy & Wellness Center</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight">
+                Your Wellness. Your Journey. Your Support.
+            </h2>
+            <p class="text-bgSoft text-lg font-light max-w-2xl mx-auto">
+                A welcoming environment can make every step of the journey feel more comfortable and approachable.
+            </p>
+            <div class="pt-4">
+                <a href="#contact" class="accent-gradient hover:opacity-95 text-white px-8 py-4 rounded-full text-xs font-semibold tracking-widest uppercase transition-all shadow-xl inline-block">
+                    <span>Contact Therapy & Wellness Center</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-us" class="py-24 px-6 lg:px-12 bg-primaryDark text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+                <span class="text-accentGold text-xs font-semibold tracking-[0.2em] uppercase block">The Center Difference</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                    Why Choose Therapy & Wellness Center?
+                </h2>
+                <p class="text-bgSoft/80 text-base font-light">
+                    We combine professional therapy support with an approachable, patient-first environment.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 space-y-4 hover:bg-white/10 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 text-accentGold flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-hands-holding"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white">Personalized Approach</h3>
+                    <p class="text-bgSoft/70 text-sm font-light leading-relaxed">Support designed around individual needs and goals.</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 space-y-4 hover:bg-white/10 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 text-accentGold flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-dove"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white">Welcoming Environment</h3>
+                    <p class="text-bgSoft/70 text-sm font-light leading-relaxed">A calm setting designed to feel comfortable and approachable.</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 space-y-4 hover:bg-white/10 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 text-accentGold flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white">Wellness Perspective</h3>
+                    <p class="text-bgSoft/70 text-sm font-light leading-relaxed">A broader focus on therapy and overall well-being.</p>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 space-y-4 hover:bg-white/10 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 text-accentGold flex items-center justify-center text-xl font-bold">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-white">Local & Accessible</h3>
+                    <p class="text-bgSoft/70 text-sm font-light leading-relaxed">Conveniently located in Zapata, Texas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Experience / Testimonials Section -->
+    <section id="testimonials" class="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+            <span class="text-accentGold text-xs font-semibold tracking-[0.2em] uppercase block">Patient Experience</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-primaryDark">
+                A More Comfortable Wellness Experience
+            </h2>
+            <p class="text-textMuted text-base font-light">
+                Sample feedback highlighting our commitment to comfort, friendliness, and personal support.
+            </p>
+            <span class="inline-block bg-white text-primaryDark text-[11px] font-semibold px-3 py-1 rounded-full border border-borderSubtle">
+                <i class="fa-solid fa-info-circle mr-1 text-accentGold"></i> Sample testimonials — website concept
+            </span>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto">
+            <!-- Carousel Container -->
+            <div id="testimonial-slider" class="overflow-hidden">
+                <div class="flex transition-transform duration-500 ease-in-out" id="testimonial-track">
+                    <!-- Slide 1 -->
+                    <div class="w-full shrink-0 px-4">
+                        <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-borderSubtle flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <div class="flex text-accentGold space-x-1">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-primaryDark text-lg font-serif italic leading-relaxed">
+                                    “The environment feels welcoming and the overall experience is very personal.”
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-3 pt-4 border-t border-borderSubtle">
+                                <div class="w-10 h-10 rounded-full bg-bgSoft text-accentGold font-bold flex items-center justify-center text-xs">ZT</div>
+                                <div>
+                                    <h4 class="font-bold text-primaryDark text-xs">Z. T.</h4>
+                                    <span class="text-[10px] text-textMuted uppercase tracking-wider">Zapata Client</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="w-full shrink-0 px-4">
+                        <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-borderSubtle flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <div class="flex text-accentGold space-x-1">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-primaryDark text-lg font-serif italic leading-relaxed">
+                                    “I appreciated the comfortable atmosphere and attention to my individual needs.”
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-3 pt-4 border-t border-borderSubtle">
+                                <div class="w-10 h-10 rounded-full bg-bgSoft text-accentGold font-bold flex items-center justify-center text-xs">MR</div>
+                                <div>
+                                    <h4 class="font-bold text-primaryDark text-xs">M. R.</h4>
+                                    <span class="text-[10px] text-textMuted uppercase tracking-wider">Zapata Client</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="w-full shrink-0 px-4">
+                        <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-borderSubtle flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <div class="flex text-accentGold space-x-1">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <p class="text-primaryDark text-lg font-serif italic leading-relaxed">
+                                    “A professional and approachable experience from start to finish.”
+                                </p>
+                            </div>
+                            <div class="flex items-center space-x-3 pt-4 border-t border-borderSubtle">
+                                <div class="w-10 h-10 rounded-full bg-bgSoft text-accentGold font-bold flex items-center justify-center text-xs">AL</div>
+                                <div>
+                                    <h4 class="font-bold text-primaryDark text-xs">A. L.</h4>
+                                    <span class="text-[10px] text-textMuted uppercase tracking-wider">Zapata Client</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Controls -->
+            <div class="flex items-center justify-center space-x-4 mt-8">
+                <button onclick="prevSlide()" class="w-10 h-10 rounded-full bg-white hover:bg-primaryDark hover:text-white text-primaryDark transition-all flex items-center justify-center shadow border border-borderSubtle">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <div class="flex space-x-2" id="carousel-dots">
+                    <button onclick="currentSlide(0)" class="w-2.5 h-2.5 rounded-full bg-accentGold transition-all"></button>
+                    <button onclick="currentSlide(1)" class="w-2.5 h-2.5 rounded-full bg-primaryMuted/30 transition-all"></button>
+                    <button onclick="currentSlide(2)" class="w-2.5 h-2.5 rounded-full bg-primaryMuted/30 transition-all"></button>
+                </div>
+                <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-white hover:bg-primaryDark hover:text-white text-primaryDark transition-all flex items-center justify-center shadow border border-borderSubtle">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call-to-Action Section -->
+    <section class="relative py-24 px-6 lg:px-12 hero-gradient text-center text-white overflow-hidden">
+        <div class="max-w-4xl mx-auto space-y-6 relative z-10">
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white">
+                Take the Next Step Toward Better Wellness
+            </h2>
+            <p class="text-bgSoft/90 text-lg font-light max-w-2xl mx-auto">
+                Connect with Therapy & Wellness Center and learn more about the support available to you.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="#contact" class="w-full sm:w-auto bg-bgSoft text-primaryDark hover:bg-white px-8 py-4 rounded-full text-xs font-semibold tracking-widest uppercase transition-all shadow-xl">
+                    <span>Get Started</span>
+                </a>
+                <a href="tel:9567503155" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md px-8 py-4 rounded-full text-xs font-semibold tracking-widest uppercase transition-all">
+                    <span>Call +1 956-750-3155</span>
+                </a>
+            </div>
+            <p class="text-xs text-bgSoft/80 font-medium pt-2"><i class="fa-solid fa-location-dot mr-1 text-accentGold"></i> 1513 Jackson St, Zapata, TX 78076</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 lg:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <!-- Left Info -->
+            <div class="lg:col-span-5 space-y-8">
+                <div>
+                    <span class="text-accentGold text-xs font-semibold tracking-[0.2em] uppercase block mb-2">Get In Touch</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-primaryDark">
+                        Let's Connect
+                    </h2>
+                    <p class="text-textMuted text-base font-light mt-4">
+                        Have questions or ready to schedule your visit? Reach out via phone, email, or fill out our request form.
+                    </p>
+                </div>
+
+                <div class="space-y-6 bg-white p-8 rounded-3xl border border-borderSubtle shadow-sm">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-bgSoft text-accentGold flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-textMuted block uppercase">Phone</span>
+                            <a href="tel:9567503155" class="text-primaryDark font-bold hover:underline">+1 956-750-3155</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-bgSoft text-accentGold flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-textMuted block uppercase">Email</span>
+                            <a href="mailto:wellnesscenter3@gmail.com" class="text-primaryDark font-bold hover:underline">wellnesscenter3@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-2xl bg-bgSoft text-accentGold flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold text-textMuted block uppercase">Address</span>
+                            <span class="text-primaryDark font-medium block text-sm">1513 Jackson St<br>Zapata, TX 78076</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Facebook Connection Card -->
+                <div class="bg-primaryDark text-white p-6 rounded-3xl shadow-md flex items-center justify-between border border-borderSubtle">
+                    <div class="space-y-1">
+                        <span class="text-xs text-accentGold font-semibold uppercase tracking-wider">Stay Connected</span>
+                        <h4 class="font-bold text-lg">Visit Our Facebook Page</h4>
+                    </div>
+                    <a href="https://www.facebook.com" target="_blank" class="bg-white text-primaryDark hover:bg-bgSoft px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow flex items-center space-x-2">
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <span>Facebook</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Form -->
+            <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-borderSubtle relative">
+                <h3 class="font-serif text-2xl font-bold text-primaryDark mb-2">Request Information or Support</h3>
+                <p class="text-textMuted text-xs font-light mb-8">Fill out this request form and our staff will connect with you promptly.</p>
+
+                <form id="appointment-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-primaryDark mb-2">Full Name</label>
+                            <input type="text" id="form-name" required placeholder="John Doe" class="w-full bg-bgSoft border border-borderSubtle rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-accentGold transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-primaryDark mb-2">Phone Number</label>
+                            <input type="tel" id="form-phone" required placeholder="(956) 000-0000" class="w-full bg-bgSoft border border-borderSubtle rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-accentGold transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-primaryDark mb-2">Email Address</label>
+                            <input type="email" id="form-email" required placeholder="john@example.com" class="w-full bg-bgSoft border border-borderSubtle rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-accentGold transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-primaryDark mb-2">Preferred Contact Method</label>
+                            <select id="form-pref" class="w-full bg-bgSoft border border-borderSubtle rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-accentGold transition-all">
+                                <option value="phone">Phone Call</option>
+                                <option value="email">Email</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-primaryDark mb-2">Message / Inquiry</label>
+                        <textarea id="form-msg" rows="4" required placeholder="Tell us how we can support your wellness journey..." class="w-full bg-bgSoft border border-borderSubtle rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-accentGold transition-all"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full accent-gradient hover:opacity-95 text-white py-4 rounded-full text-xs font-semibold tracking-widest uppercase transition-all shadow-md flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send Request</span>
+                    </button>
+                </form>
+
+                <!-- Success Confirmation State Overlay -->
+                <div id="form-success" class="hidden absolute inset-0 bg-white/98 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center p-8 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-full bg-bgSoft text-accentGold flex items-center justify-center text-3xl animate-bounce">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h4 class="font-serif text-2xl font-bold text-primaryDark">Thank You!</h4>
+                    <p class="text-textMuted text-sm max-w-sm">Your request has been received. Our team will contact you shortly.</p>
+                    <button onclick="resetForm()" class="bg-primaryDark text-white px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider">Send Another Request</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="py-20 bg-white px-6 lg:px-12 border-t border-borderSubtle">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="text-accentGold text-xs font-semibold tracking-[0.2em] uppercase block">Location & Directions</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-primaryDark">
+                    Find Us in Zapata
+                </h2>
+                <p class="text-textMuted text-base font-light leading-relaxed">
+                    Conveniently located at 1513 Jackson St in Zapata, Texas. We welcome clients from across the local community seeking a calming, professional wellness environment.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-4">
+                    <a href="https://maps.google.com/?q=1513+Jackson+St,+Zapata,+TX+78076" target="_blank" class="accent-gradient text-white px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider shadow flex items-center space-x-2">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>Get Directions</span>
+                    </a>
+                    <a href="tel:9567503155" class="bg-bgSoft border border-borderSubtle text-primaryDark hover:bg-white px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-phone text-accentGold"></i>
+                        <span>+1 956-750-3155</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Map-Style Visual Card -->
+            <div class="bg-bgSoft p-6 sm:p-8 rounded-3xl shadow-lg border border-borderSubtle relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-accentGold/10 rounded-full blur-2xl"></div>
+                <div class="space-y-4 relative z-10">
+                    <div class="flex items-center space-x-3 text-primaryDark">
+                        <div class="w-10 h-10 rounded-xl bg-white text-accentGold flex items-center justify-center font-bold shadow-sm">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-base">Therapy & Wellness Center</h4>
+                            <span class="text-xs text-textMuted">Zapata, Texas</span>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-white rounded-2xl border border-borderSubtle text-sm space-y-2 text-primaryDark">
+                        <p class="font-medium flex items-center"><i class="fa-solid fa-map-pin text-accentGold mr-2"></i> 1513 Jackson St, Zapata, TX 78076</p>
+                        <p class="text-xs text-textMuted">Principal: Mario Ramirez Jr.</p>
+                    </div>
+                    <div class="aspect-video bg-white/70 rounded-2xl flex flex-col items-center justify-center p-6 text-center border border-borderSubtle">
+                        <i class="fa-solid fa-map text-4xl text-accentGold mb-2"></i>
+                        <p class="text-xs text-textMuted font-medium">1513 Jackson St, Zapata, TX 78076</p>
+                        <a href="https://maps.google.com/?q=1513+Jackson+St,+Zapata,+TX+78076" target="_blank" class="mt-3 text-xs text-accentGold font-bold hover:underline">Open in Google Maps <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primaryDark text-white pt-16 pb-12 px-6 lg:px-12 border-t border-borderSubtle">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-white/10">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-xl accent-gradient flex items-center justify-center text-white">
+                        <i class="fa-solid fa-seedling text-xs"></i>
+                    </div>
+                    <span class="font-bold text-lg text-white">Therapy & Wellness Center</span>
+                </div>
+                <p class="text-bgSoft/80 text-xs font-light leading-relaxed">
+                    Personalized therapy and wellness support in Zapata, Texas. Principal: Mario Ramirez Jr.
+                </p>
+                <div class="flex items-center space-x-3 pt-2">
+                    <a href="https://www.facebook.com" target="_blank" class="w-8 h-8 rounded-full bg-white/10 hover:bg-accentGold text-white flex items-center justify-center transition-colors">
+                        <i class="fa-brands fa-facebook-f text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-serif text-sm font-semibold tracking-wider uppercase text-accentGold">Quick Links</h4>
+                <ul class="space-y-2 text-xs text-bgSoft/80 font-light">
+                    <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                    <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                    <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+                    <li><a href="#why-us" class="hover:text-white transition-colors">Why Choose Us</a></li>
+                    <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-serif text-sm font-semibold tracking-wider uppercase text-accentGold">Contact & Location</h4>
+                <p class="text-bgSoft/80 text-xs font-light leading-relaxed">
+                    <span class="text-white font-medium">Phone:</span> <a href="tel:9567503155" class="hover:underline">+1 956-750-3155</a><br>
+                    <span class="text-white font-medium">Email:</span> <a href="mailto:wellnesscenter3@gmail.com" class="hover:underline">wellnesscenter3@gmail.com</a><br>
+                    <span class="text-white font-medium">Address:</span> 1513 Jackson St, Zapata, TX 78076
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-serif text-sm font-semibold tracking-wider uppercase text-accentGold">Information</h4>
+                <p class="text-[11px] text-bgSoft/70 font-light leading-relaxed">
+                    Dedicated to providing professional therapy and wellness support in a serene, welcoming environment.
+                </p>
+                <p class="text-[10px] text-bgSoft/50 font-light italic pt-2">
+                    Website concept created as a visual demonstration. Business information and services should be confirmed before publication.
+                </p>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-bgSoft/60 font-light">
+            <p>© 2026 Therapy & Wellness Center. All Rights Reserved.</p>
+            <p class="mt-2 sm:mt-0">Zapata, TX • Principal: Mario Ramirez Jr.</p>
+        </div>
+    </footer>
+
+    <!-- Service Detail Modal -->
+    <div id="service-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative space-y-6 animate-in fade-in zoom-in duration-200 border border-borderSubtle">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-textMuted hover:text-primaryDark text-xl font-bold w-8 h-8 rounded-full bg-bgSoft flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-bgSoft text-accentGold flex items-center justify-center text-xl">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+            <div>
+                <h3 id="modal-title" class="font-serif text-2xl font-bold text-primaryDark mb-2">Service Name</h3>
+                <p id="modal-desc" class="text-textMuted text-sm font-light leading-relaxed">Service detailed description goes here.</p>
+            </div>
+            <div class="pt-4 border-t border-borderSubtle flex items-center justify-between">
+                <span class="text-xs text-textMuted">Inquiries & consultations welcome</span>
+                <a href="#contact" onclick="closeModal()" class="accent-gradient text-white px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider shadow">Get Started</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript & Interactive Logic -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Shadow on Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+
+        // Testimonial Carousel Logic
+        let currentSlideIndex = 0;
+        const track = document.getElementById('testimonial-track');
+        const dots = document.getElementById('carousel-dots').children;
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].className = i === currentSlideIndex 
+                    ? "w-2.5 h-2.5 rounded-full bg-accentGold transition-all" 
+                    : "w-2.5 h-2.5 rounded-full bg-primaryMuted/30 transition-all";
+            }
+        }
+
+        function nextSlide() {
+            currentSlideIndex = (currentSlideIndex + 1) % 3;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlideIndex = (currentSlideIndex - 1 + 3) % 3;
+            updateCarousel();
+        }
+
+        function currentSlide(index) {
+            currentSlideIndex = index;
+            updateCarousel();
+        }
+
+        // Auto-rotation for testimonials every 6 seconds
+        setInterval(nextSlide, 6000);
+
+        // Modal Logic
+        function openModal(title, desc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('service-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('service-modal').classList.add('hidden');
+        }
+
+        // Form Submission Logic
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            document.getElementById('form-success').classList.remove('hidden');
+        }
+        function resetForm() {
+            document.getElementById('appointment-form').reset();
+            document.getElementById('form-success').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
